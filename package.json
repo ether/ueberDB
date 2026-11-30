@@ -66,7 +66,7 @@
   "devDependencies": {
     "@elastic/elasticsearch": "^9.5.1",
     "@types/async": "^3.2.26",
-    "@types/mssql": "^12.3.1",
+    "@types/mssql": "^12.3.2",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "@types/rethinkdb": "^2.3.21",
@@ -74,7 +74,7 @@
     "cassandra-driver": "^4.10.0",
     "cli-table3": "^0.6.5",
     "mongodb": "^7.9.1",
-    "mssql": "^12.8.1",
+    "mssql": "^12.8.3",
     "mysql2": "^3.24.6",
     "nano": "^11.0.8",
     "oxfmt": "^0.80.0",
