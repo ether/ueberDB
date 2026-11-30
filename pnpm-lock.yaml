@@ -32,8 +32,8 @@ importers:
         specifier: ^3.2.26
         version: 3.2.26
       '@types/mssql':
-        specifier: ^12.3.1
-        version: 12.3.1
+        specifier: ^12.3.2
+        version: 12.3.2
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -56,8 +56,8 @@ importers:
         specifier: ^7.9.1
         version: 7.9.1
       mssql:
-        specifier: ^12.8.1
-        version: 12.8.1
+        specifier: ^12.8.3
+        version: 12.8.3
       mysql2:
         specifier: ^3.24.6
         version: 3.24.6(@types/node@26.6.11)
@@ -847,8 +847,8 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
-  '@types/mssql@12.3.1':
-    resolution: {integrity: sha512-haSk8oNiac82Hv2z0EJq+c8jcsOOjm3lRIHm6H+ureKZCK9NQfoxmPmB158J02YIKlHFZsSqYKUa0gPgfJTZDA==}
+  '@types/mssql@12.3.2':
+    resolution: {integrity: sha512-p3t4s6jfQETfbDMxOI3If81MefZ5njRiLV+Q7ikZ+iw/u6skoNQH2TNYnnXnHd40/cs/fToS0bnRPY+Rxg332A==}
 
   '@types/node@18.19.130':
     resolution: {integrity: sha512-GRaXQx6jGfL8sKfaIDD6OupbIHBr9jv7Jnaml9tB7l4v068PAOXqfcujMMo5PhbIs6ggR1XODELqahT2R8v0fg==}
@@ -1478,8 +1478,8 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  mssql@12.8.1:
-    resolution: {integrity: sha512-Fyj4qtXxHbOPYoJB3vpb/+zy132CVkx710Etxh694Y0XScZLT/Q3sRXS1+uaph9hr3c28ykX8zyvjXo+QOnzVQ==}
+  mssql@12.8.3:
+    resolution: {integrity: sha512-+EZw4G9YjxMusECzBMs8tcMHEcHSstW5HhiRhi7UpUHUA5nnJgK6sg0pTeUHFo+1pZzXnT6ROfDn6DAyE3KHaA==}
     engines: {node: '>=18.19.0'}
     hasBin: true
 
@@ -2693,7 +2693,7 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
-  '@types/mssql@12.3.1':
+  '@types/mssql@12.3.2':
     dependencies:
       '@types/node': 26.6.11
       tarn: 3.1.2
@@ -3257,7 +3257,7 @@ snapshots:
 
   ms@2.1.3: {}
 
-  mssql@12.8.1:
+  mssql@12.8.3:
     dependencies:
       '@tediousjs/connection-string': 1.1.2
       commander: 11.1.0
