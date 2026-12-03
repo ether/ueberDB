@@ -74,7 +74,7 @@
     "cassandra-driver": "^4.10.0",
     "cli-table3": "^0.6.5",
     "mongodb": "^7.9.1",
-    "mssql": "^12.8.3",
+    "mssql": "^12.8.4",
     "mysql2": "^3.26.0",
     "nano": "^11.0.8",
     "oxfmt": "^0.81.0",
