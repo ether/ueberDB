@@ -64,7 +64,7 @@
     "ts-check:watch": "tsc --noEmit --watch"
   },
   "devDependencies": {
-    "@elastic/elasticsearch": "^9.5.1",
+    "@elastic/elasticsearch": "^9.6.0",
     "@types/async": "^3.2.26",
     "@types/mssql": "^12.3.2",
     "@types/node": "^26.6.11",
