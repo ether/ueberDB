@@ -59,7 +59,7 @@
     "build:types": "pnpm exec tsc --emitDeclarationOnly",
     "test": "vitest --test-timeout=120000",
     "bench": "vitest bench --run",
-    "bench:ci": "vitest bench --run --outputJson=benchmarks/ci/results.json && node benchmarks/ci/to-gab.mjs",
+    "bench:ci": "vitest bench --run --reporter=default --reporter=json --outputFile.json=benchmarks/ci/results.json && node benchmarks/ci/to-gab.mjs",
     "ts-check": "tsc --noEmit",
     "ts-check:watch": "tsc --noEmit --watch"
   },

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, bench, describe } from "vitest";
+import { afterAll, beforeAll, describe, test } from "vitest";
 import { Database } from "../lib/CacheAndBufferLayer";
 import { createMemoryBackend } from "./lib/memory-backend.mjs";
 
@@ -86,39 +86,51 @@ afterAll(async () => {
 });
 
 describe("cache", () => {
-  bench("set", async () => {
-    await setDb.set("set:" + (setI++ % KS), payload(setI));
+  test("set", async ({ bench }) => {
+    await bench("set", async () => {
+      await setDb.set("set:" + (setI++ % KS), payload(setI));
+    }).run();
   });
 
-  bench("getHit", async () => {
-    await hitDb.get("hit:" + (hitI++ % POP));
+  test("getHit", async ({ bench }) => {
+    await bench("getHit", async () => {
+      await hitDb.get("hit:" + (hitI++ % POP));
+    }).run();
   });
 
-  bench("getMiss", async () => {
-    await missDb.get("miss:" + missI++);
+  test("getMiss", async ({ bench }) => {
+    await bench("getMiss", async () => {
+      await missDb.get("miss:" + missI++);
+    }).run();
   });
 
-  bench("remove", async () => {
-    await rmDb.remove("rm:" + (rmI++ % KS));
+  test("remove", async ({ bench }) => {
+    await bench("remove", async () => {
+      await rmDb.remove("rm:" + (rmI++ % KS));
+    }).run();
   });
 
-  bench("flush", async () => {
-    const ps = [];
-    // Reuse a bounded set of round-buckets (8 * 500 = 4000 keys = cache size) so
-    // the backing Map stays at steady state; re-setting a bucket re-dirties it.
-    for (let j = 0; j < 500; j++) ps.push(flushDb.set(`f:${flushR % 8}:${j}`, payload(j)));
-    flushR++;
-    await nextTick();
-    await flushDb.flush();
-    await Promise.all(ps);
+  test("flush", async ({ bench }) => {
+    await bench("flush", async () => {
+      const ps = [];
+      // Reuse a bounded set of round-buckets (8 * 500 = 4000 keys = cache size) so
+      // the backing Map stays at steady state; re-setting a bucket re-dirties it.
+      for (let j = 0; j < 500; j++) ps.push(flushDb.set(`f:${flushR % 8}:${j}`, payload(j)));
+      flushR++;
+      await nextTick();
+      await flushDb.flush();
+      await Promise.all(ps);
+    }).run();
   });
 
-  bench("flushBigCache", async () => {
-    const ps = [];
-    for (let j = 0; j < 10; j++) ps.push(bigDb.set("big:" + ((bigR * 10 + j) % POP), payload(j)));
-    bigR++;
-    await nextTick();
-    await bigDb.flush();
-    await Promise.all(ps);
+  test("flushBigCache", async ({ bench }) => {
+    await bench("flushBigCache", async () => {
+      const ps = [];
+      for (let j = 0; j < 10; j++) ps.push(bigDb.set("big:" + ((bigR * 10 + j) % POP), payload(j)));
+      bigR++;
+      await nextTick();
+      await bigDb.flush();
+      await Promise.all(ps);
+    }).run();
   });
 });
