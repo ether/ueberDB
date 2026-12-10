@@ -2,20 +2,25 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Convert a `vitest bench --outputJson` report into the github-action-benchmark
-// `customBiggerIsBetter` format. We track ops/sec (hz): a DROP is what alerts.
-// Bench name is "<describe> / <bench>", derived from the group's fullName
-// (which is "<file> > <describe>") plus the bench name.
+// Convert a `vitest bench --reporter=json --outputFile.json=...` report into the
+// github-action-benchmark `customBiggerIsBetter` format. We track ops/sec: a DROP
+// is what alerts. Vitest 5 has no `--outputJson`; the json reporter attaches every
+// benchmark to the test case that ran it, so results live at
+// `testResults[].assertionResults[].benchmarks[].tasks[]` and the throughput we
+// tracked as `hz` is now `tasks[].throughput.mean`. Bench name is
+// "<describe> / <bench>", derived from the innermost suite of the test case plus
+// the benchmark task name.
 export function toGab(vitestJson) {
   const out = [];
-  for (const file of vitestJson?.files ?? []) {
-    for (const group of file?.groups ?? []) {
-      const label =
-        String(group?.fullName ?? "")
-          .split(" > ")
-          .pop() || "bench";
-      for (const b of group?.benchmarks ?? []) {
-        out.push({ name: `${label} / ${b.name}`, unit: "ops/sec", value: b.hz });
+  for (const file of vitestJson?.testResults ?? []) {
+    for (const testCase of file?.assertionResults ?? []) {
+      const label = testCase?.ancestorTitles?.at(-1) || "bench";
+      for (const group of testCase?.benchmarks ?? []) {
+        for (const task of group?.tasks ?? []) {
+          const hz = task?.throughput?.mean;
+          if (typeof hz !== "number") continue;
+          out.push({ name: `${label} / ${task.name}`, unit: "ops/sec", value: hz });
+        }
       }
     }
   }

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, bench, describe } from "vitest";
+import { afterAll, beforeAll, describe, test } from "vitest";
 import { GenericContainer, type StartedTestContainer } from "testcontainers";
 import { promisify } from "node:util";
 import MongoDb from "../databases/mongodb_db";
@@ -48,26 +48,36 @@ afterAll(async () => {
 });
 
 describe("mongodb", () => {
-  bench("set", async () => {
-    await set("set:" + (setI++ % KS), val);
+  test("set", async ({ bench }) => {
+    await bench("set", async () => {
+      await set("set:" + (setI++ % KS), val);
+    }).run();
   });
 
-  bench("get", async () => {
-    await get("seed:" + (getI++ % SEED));
+  test("get", async ({ bench }) => {
+    await bench("get", async () => {
+      await get("seed:" + (getI++ % SEED));
+    }).run();
   });
 
-  bench("findKeys", async () => {
-    await findKeys("seed:*", null);
+  test("findKeys", async ({ bench }) => {
+    await bench("findKeys", async () => {
+      await findKeys("seed:*", null);
+    }).run();
   });
 
-  bench("doBulk", async () => {
-    const ops = [];
-    const r = bulkR++ % BR;
-    for (let j = 0; j < 100; j++) ops.push({ type: "set", key: `bulk:${r}:${j}`, value: val });
-    await doBulk(ops);
+  test("doBulk", async ({ bench }) => {
+    await bench("doBulk", async () => {
+      const ops = [];
+      const r = bulkR++ % BR;
+      for (let j = 0; j < 100; j++) ops.push({ type: "set", key: `bulk:${r}:${j}`, value: val });
+      await doBulk(ops);
+    }).run();
   });
 
-  bench("remove", async () => {
-    await remove("set:" + (rmI++ % KS));
+  test("remove", async ({ bench }) => {
+    await bench("remove", async () => {
+      await remove("set:" + (rmI++ % KS));
+    }).run();
   });
 });
