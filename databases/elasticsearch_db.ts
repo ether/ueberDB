@@ -109,7 +109,10 @@ const migrateToSchema2 = async (
         const key = legacyDocToSchema2Key(index, _id, _type, v1BaseIndex);
         body.push({ index: { _id: keyToId(key) } }, { key, value: JSON.parse(val) });
       }
-      await client.bulk({ index: v2Index, body });
+      // `operations` is the bulk payload parameter in the 9.x typings; the
+      // client still accepts the old `body` alias and serialises both to the
+      // very same request body.
+      await client.bulk({ index: v2Index, operations: body });
       recordsMigrated += hits.length;
       if (Math.floor(recordsMigrated / 100) > Math.floor(recordsMigratedLastLogged / 100)) {
         const total = [...totals.values()].reduce((a, b) => a + b, 0);
