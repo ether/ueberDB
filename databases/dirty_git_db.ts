@@ -68,12 +68,29 @@ export default class extends AbstractDatabase {
 
   set(key: string, value: string, callback: () => {}) {
     this.db.set(key, value, callback);
-    const databasePath = dirname(this.settings.filename!);
-    simpleGit(databasePath)
-      .silent(true)
-      .add("./*.db")
-      .commit("Automated commit...")
-      .push(["-u", "origin", "master"], () => console.debug("Stored git commit"));
+    void this.gitCommit(dirname(this.settings.filename!));
+  }
+
+  /**
+   * Adds and commits the `.db` files in `databasePath`, then tries to push them
+   * to the configured remote.
+   *
+   * simple-git 4 dropped the fluent `.silent()` method (its logging now goes
+   * through the `debug` package) and rejects every task that fails, so the
+   * whole chain is awaited inside a try/catch: a failing commit or push (for
+   * example when no remote is configured) must never crash the process or
+   * break the write that triggered it.
+   */
+  private async gitCommit(databasePath: string) {
+    try {
+      await simpleGit(databasePath)
+        .add("./*.db")
+        .commit("Automated commit...")
+        .push(["-u", "origin", "master"]);
+      console.debug("Stored git commit");
+    } catch (err) {
+      console.debug("Failed to store git commit", err);
+    }
   }
 
   remove(key: string, callback: () => {}) {

@@ -1,5 +1,15 @@
 # Notable Changes
 
+## Unreleased
+
+Security fix:
+
+- `dirty_git`: Updated the optional `simple-git` peer dependency from
+  `^3.0.0` to `^4.0.1`. simple-git 3.36 and below are vulnerable to command
+  execution through unblocked git configuration and to unsafe-operation guard
+  bypasses (fixed in simple-git 4.0.1). The `dirtygit` driver has been updated
+  for the simple-git 4 API, which no longer provides the `.silent()` method.
+
 ## v4.0.1
 
 Security fix:
