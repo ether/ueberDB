@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1791298339406,
+  "lastUpdate": 1796923345753,
   "repoUrl": "https://github.com/ether/ueberDB",
   "entries": {
     "ueberDB benchmarks": [
@@ -831,6 +831,110 @@ window.BENCHMARK_DATA = {
           {
             "name": "postgres / remove",
             "value": 3011.2749632818873,
+            "unit": "ops/sec"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "john@mclear.co.uk",
+            "name": "John McLear",
+            "username": "JohnMcLear"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "158d6bf9b1c2f596371840d154a15890651cbbe6",
+          "message": "fix(bench): run the benchmarks on vitest 5 (#1231)\n\nvitest 5 removed the top-level bench() and the --outputJson flag, so\nbench:ci failed. Benchmarks now run through the test context's bench(),\nresults come from the json reporter, and to-gab.mjs reads that shape.\nBenchmark names are unchanged, so the tracked history carries over.\n\n\nClaude-Session: https://claude.ai/code/session_01TcYAoDMav4BPPE9JrMtSvw\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T17:18:36Z",
+          "tree_id": "96607fc478b64e54f8580e3dff357c778f39cd67",
+          "url": "https://github.com/ether/ueberDB/commit/158d6bf9b1c2f596371840d154a15890651cbbe6"
+        },
+        "date": 1796923344664,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "cache / set",
+            "value": 57529.10823424242,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / getHit",
+            "value": 311466.16388510406,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / getMiss",
+            "value": 805949.4542209805,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / remove",
+            "value": 36257.570997654046,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / flush",
+            "value": 619.4535877372101,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / flushBigCache",
+            "value": 11293.492357296433,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / set",
+            "value": 2842.815742309153,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / get",
+            "value": 3163.120556072457,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / findKeys",
+            "value": 157.75584856019836,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / doBulk",
+            "value": 415.15518975628044,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / remove",
+            "value": 3299.6940215042955,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / set",
+            "value": 2626.855507026506,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / get",
+            "value": 3946.2912288385073,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / findKeys",
+            "value": 779.4646242446469,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / doBulk",
+            "value": 302.9989009922066,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / remove",
+            "value": 2993.6073721285215,
             "unit": "ops/sec"
           }
         ]
