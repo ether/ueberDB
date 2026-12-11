@@ -56,8 +56,8 @@ importers:
         specifier: ^12.8.4
         version: 12.8.4
       mysql2:
-        specifier: ^3.26.4
-        version: 3.26.4(@types/node@26.6.11)
+        specifier: ^3.26.6
+        version: 3.26.6(@types/node@26.6.11)
       nano:
         specifier: ^11.0.8
         version: 11.0.8
@@ -1474,8 +1474,8 @@ packages:
     engines: {node: '>=18.19.0'}
     hasBin: true
 
-  mysql2@3.26.4:
-    resolution: {integrity: sha512-BNb7IMf9YLc6sQ0atVCRmFPn0khChpsrsFq9OtmMGfOG8FDGHDP9yHrtniXcsrqGNHpI73Ar22VohguFXhC/0w==}
+  mysql2@3.26.6:
+    resolution: {integrity: sha512-Yspjv8EiJ/L5e7F4I/bOGyMBr46WMRlEwouEBQPmZmGoYVwbAPLcgJC8ebULQ9kmTguLoB9YwKWGCTfJeDPg7g==}
     engines: {node: '>= 8.0'}
     peerDependencies:
       '@types/node': '>= 8'
@@ -3229,7 +3229,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  mysql2@3.26.4(@types/node@26.6.11):
+  mysql2@3.26.6(@types/node@26.6.11):
     dependencies:
       '@types/node': 26.6.11
       aws-ssl-profiles: 1.1.2
