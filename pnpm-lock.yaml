@@ -53,8 +53,8 @@ importers:
         specifier: ^7.10.1
         version: 7.10.1
       mssql:
-        specifier: ^12.8.4
-        version: 12.8.4
+        specifier: ^12.8.5
+        version: 12.8.5
       mysql2:
         specifier: ^3.27.0
         version: 3.27.0(@types/node@26.6.12)
@@ -1383,8 +1383,8 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  mssql@12.8.4:
-    resolution: {integrity: sha512-Y4U0X6RJ73pfuWqRRoYkuRfe6hSexVFvTtRWIQKrWgtC1JnHZEiAzYqEmg3/vB4zv4wsO+1IqOHJ22yCiISuCQ==}
+  mssql@12.8.5:
+    resolution: {integrity: sha512-okBrSNAJUZpkM3kZn8AsGVvjmehihCxXyJ2qT63ycHHUkXrwfCs4RoBMwroMD9actXvX9oix7R53t79dI+jO4Q==}
     engines: {node: '>=18.19.0'}
     hasBin: true
 
@@ -2968,7 +2968,7 @@ snapshots:
 
   ms@2.1.3: {}
 
-  mssql@12.8.4:
+  mssql@12.8.5:
     dependencies:
       '@tediousjs/connection-string': 1.1.2
       commander: 11.1.0
