@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796923345753,
+  "lastUpdate": 1798736360174,
   "repoUrl": "https://github.com/ether/ueberDB",
   "entries": {
     "ueberDB benchmarks": [
@@ -935,6 +935,110 @@ window.BENCHMARK_DATA = {
           {
             "name": "postgres / remove",
             "value": 2993.6073721285215,
+            "unit": "ops/sec"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "john@mclear.co.uk",
+            "name": "John McLear",
+            "username": "JohnMcLear"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "1a73c23731338ce0369e273d9b934bbee4f6c5bb",
+          "message": "docs: point findKeys link at the Etherpad docs (#1255)\n\nThe ueberDB wiki has been retired; its findKeys page now lives in the\nEtherpad development docs.\n\n\nClaude-Session: https://claude.ai/code/session_01TcYAoDMav4BPPE9JrMtSvw\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T16:56:21Z",
+          "tree_id": "563def50884392354c771221c38d2accf32809f7",
+          "url": "https://github.com/ether/ueberDB/commit/1a73c23731338ce0369e273d9b934bbee4f6c5bb"
+        },
+        "date": 1798736359563,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "cache / set",
+            "value": 84748.79923496528,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / getHit",
+            "value": 542684.3446254951,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / getMiss",
+            "value": 1199196.044710074,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / remove",
+            "value": 89547.95757034562,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / flush",
+            "value": 1086.1653595321852,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / flushBigCache",
+            "value": 19434.291661376745,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / set",
+            "value": 7104.982143824483,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / get",
+            "value": 7906.814666065703,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / findKeys",
+            "value": 245.40745051620868,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / doBulk",
+            "value": 754.2176168104272,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / remove",
+            "value": 8783.318592306256,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / set",
+            "value": 4338.935900706987,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / get",
+            "value": 10556.479059509846,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / findKeys",
+            "value": 1664.4487629866028,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / doBulk",
+            "value": 451.995717721276,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / remove",
+            "value": 7360.9412910490655,
             "unit": "ops/sec"
           }
         ]
