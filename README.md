@@ -292,8 +292,9 @@ The following have limitations on findKeys
 - elasticsearch (Only keys of the format \*:\*:\*)
 - rethink (Currently doesn't work)
 
-For details on how it works please refer to the wiki:
-https://github.com/ether/UeberDB/wiki/findKeys-functionality
+For details on how it works see
+[Finding keys](https://docs.etherpad.org/development.html#finding-keys) in the
+Etherpad docs.
 
 ### findKeysPaged database support
 
