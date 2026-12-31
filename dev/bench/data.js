@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798736360174,
+  "lastUpdate": 1798737137110,
   "repoUrl": "https://github.com/ether/ueberDB",
   "entries": {
     "ueberDB benchmarks": [
@@ -1039,6 +1039,110 @@ window.BENCHMARK_DATA = {
           {
             "name": "postgres / remove",
             "value": 7360.9412910490655,
+            "unit": "ops/sec"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "4e04c09100e8947f2d107548b8aba7d493eb3d6f",
+          "message": "build(deps-dev): bump mongodb from 7.10.1 to 8.0.0 (#1248)\n\nBumps [mongodb](https://github.com/mongodb/node-mongodb-native) from 7.10.1 to 8.0.0.\n- [Release notes](https://github.com/mongodb/node-mongodb-native/releases)\n- [Changelog](https://github.com/mongodb/node-mongodb-native/blob/main/HISTORY.md)\n- [Commits](https://github.com/mongodb/node-mongodb-native/compare/v7.10.1...v8.0.0)\n\n---\nupdated-dependencies:\n- dependency-name: mongodb\n  dependency-version: 8.0.0\n  dependency-type: direct:development\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-31T17:00:29Z",
+          "tree_id": "3f4f91be0596fa78ea936c685e545caad096ba11",
+          "url": "https://github.com/ether/ueberDB/commit/4e04c09100e8947f2d107548b8aba7d493eb3d6f"
+        },
+        "date": 1798737136449,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "cache / set",
+            "value": 75980.52347355551,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / getHit",
+            "value": 473130.2878814868,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / getMiss",
+            "value": 1057467.8656527663,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / remove",
+            "value": 77913.60812163964,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / flush",
+            "value": 728.9339338216478,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "cache / flushBigCache",
+            "value": 14471.18588348276,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / set",
+            "value": 7308.626177437056,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / get",
+            "value": 8319.537485209607,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / findKeys",
+            "value": 222.0016275201882,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / doBulk",
+            "value": 505.22107489301646,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "mongodb / remove",
+            "value": 9172.942188032519,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / set",
+            "value": 6577.926832419458,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / get",
+            "value": 14980.533920921083,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / findKeys",
+            "value": 1405.841916195044,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / doBulk",
+            "value": 727.8454917974351,
+            "unit": "ops/sec"
+          },
+          {
+            "name": "postgres / remove",
+            "value": 15032.792235805124,
             "unit": "ops/sec"
           }
         ]
